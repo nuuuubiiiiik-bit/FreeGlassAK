@@ -3,104 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RUST STORE — Glass AK</title>
+<title>RUST STORE — New Year Balance Claim</title>
 <style>
   :root {
-    --bg: #0b0b0d;
-    --panel: #141416;
-    --panel-2: #1a1a1d;
-    --border: #2a2a2e;
-    --text: #e8e6e3;
-    --muted: #8f8d89;
-    --accent: #ce422b;
-    --accent-2: #ff7a18;
+    --bg-1: #0b1026;
+    --bg-2: #131b3f;
+    --panel: #141d3d;
+    --panel-2: #1a2450;
+    --border: #2c3a6b;
+    --text: #eef1ff;
+    --muted: #8fa0d0;
+    --gold: #f5c451;
+    --gold-2: #ffe08a;
+    --red: #e0483f;
+    --green: #4ade80;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Segoe UI", system-ui, sans-serif;
-    background: var(--bg);
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
     color: var(--text);
     min-height: 100vh;
     display: flex; flex-direction: column;
+    overflow-x: hidden;
   }
+
+  /* ---------- Snow ---------- */
+  .snow {
+    position: fixed; top: -5vh; z-index: 0;
+    color: #fff; pointer-events: none; user-select: none;
+    animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  @keyframes fall {
+    from { transform: translateY(-5vh) rotate(0deg); }
+    to   { transform: translateY(108vh) rotate(360deg); }
+  }
+
+  /* ---------- Garland ---------- */
+  .lights {
+    display: flex; justify-content: center; gap: 26px;
+    padding: 10px 0 4px;
+    background: #070b1d;
+    border-bottom: 1px solid var(--border);
+    position: relative; z-index: 2;
+  }
+  .lights i {
+    width: 9px; height: 9px; border-radius: 50%;
+    display: block;
+    animation: blink 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes blink { from { opacity: .25; } to { opacity: 1; } }
 
   header {
-    background: #070708;
-    border-bottom: 1px solid var(--border);
-    padding: 18px 32px;
+    background: #070b1d;
+    padding: 14px 32px 18px;
     display: flex; align-items: center; justify-content: space-between;
+    position: relative; z-index: 2;
+    border-bottom: 1px solid var(--border);
   }
+  .lights + header { border-top: none; }
   .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  .logo span { color: var(--accent); }
+  .logo span { color: var(--gold); }
+  .event {
+    font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(245,196,81,.45);
+    background: rgba(245,196,81,.08);
+    padding: 6px 12px; border-radius: 4px;
+  }
 
   main {
-    flex: 1;
-    display: flex; align-items: center; justify-content: center;
-    padding: 40px 20px;
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 40px 20px; position: relative; z-index: 2;
   }
   .col { width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 16px; }
 
   .card {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--accent);
-    border-radius: 8px;
+    border-top: 3px solid var(--gold);
+    border-radius: 10px;
     padding: 34px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
   }
   .badge {
     display: inline-block;
-    background: rgba(206,66,43,.15);
-    border: 1px solid var(--accent);
-    color: var(--accent-2);
+    background: rgba(224,72,63,.14);
+    border: 1px solid rgba(224,72,63,.6);
+    color: #ff8a7f;
     font-size: .7rem; font-weight: 700; letter-spacing: .14em;
     text-transform: uppercase;
     padding: 5px 12px; border-radius: 4px; margin-bottom: 16px;
   }
   h1 {
     font-size: 1.9rem; line-height: 1.15; margin-bottom: 8px;
-    text-transform: uppercase; letter-spacing: .02em;
+    text-transform: uppercase; letter-spacing: .02em; color: var(--gold-2);
   }
-  .item-id { color: var(--muted); font-size: .85rem; margin-bottom: 16px; }
+  .sub { color: #b9c4e8; font-size: .95rem; line-height: 1.55; margin-bottom: 20px; }
 
-  .ticker {
-    color: var(--muted); font-size: .82rem; margin-bottom: 18px;
-    border-left: 2px solid var(--accent); padding-left: 10px;
-    min-height: 1.2em; transition: opacity .3s;
-  }
-  .ticker b { color: #c9c6c1; }
-
-  .free-block { margin-bottom: 18px; }
-  .price {
-    font-size: 3.2rem; font-weight: 800; letter-spacing: .04em; line-height: 1;
-    background: linear-gradient(180deg, var(--accent-2), var(--accent));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: var(--accent-2);
-  }
-  .price-note { margin-top: 8px; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; }
-
-  .stats {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    margin-bottom: 20px;
-  }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
   .stat {
     background: var(--panel-2); border: 1px solid var(--border);
     border-radius: 6px; padding: 12px 14px;
   }
   .stat .k { font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 5px; }
-  .stat .v { font-size: 1.15rem; font-weight: 800; color: var(--accent-2); font-variant-numeric: tabular-nums; }
-  .bar { height: 5px; background: #070708; border-radius: 3px; margin-top: 8px; overflow: hidden; }
-  .bar-fill {
-    height: 100%; border-radius: 3px;
-    background: linear-gradient(90deg, var(--accent-2), var(--accent));
-    transition: width .6s ease;
-  }
+  .stat .v { font-size: 1.1rem; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
 
   .steps { margin-bottom: 22px; }
-  .step { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: .9rem; color: #c9c6c1; }
+  .step { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: .9rem; color: #b9c4e8; }
   .stepnum {
     flex: none; width: 20px; height: 20px; border-radius: 50%;
-    background: linear-gradient(180deg, var(--accent-2), var(--accent));
-    color: #0b0b0d; font-size: .72rem; font-weight: 800;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: #1a1405; font-size: .72rem; font-weight: 800;
     display: flex; align-items: center; justify-content: center;
   }
 
@@ -112,51 +126,39 @@
     width: 100%; padding: 14px; font-size: 1rem;
     background: var(--panel-2); color: var(--text);
     border: 1px solid var(--border); border-radius: 6px;
-    outline: none; font-family: inherit;
+    outline: none; font-family: Consolas, monospace;
   }
-  input[type="text"]:focus { border-color: var(--accent); }
-  input::placeholder { color: #55534f; }
-  .preview { margin-top: 8px; font-size: .85rem; color: var(--muted); min-height: 1.2em; }
-  .preview b { color: var(--text); }
+  input[type="text"]:focus { border-color: var(--gold); }
+  input::placeholder { color: #4d5a85; }
 
   .claim {
     width: 100%; margin-top: 16px; padding: 15px; border: none; border-radius: 6px;
-    background: linear-gradient(180deg, var(--accent-2), var(--accent));
-    color: #0b0b0d; font-size: 1rem; font-weight: 800;
+    background: linear-gradient(180deg, var(--gold-2), var(--gold));
+    color: #1a1405; font-size: 1rem; font-weight: 800;
     text-transform: uppercase; letter-spacing: .08em; cursor: pointer;
     transition: filter .15s, transform .1s;
   }
-  .claim:hover { filter: brightness(1.12); }
+  .claim:hover { filter: brightness(1.08); }
   .claim:active { transform: scale(.99); }
   .claim:disabled { filter: saturate(.3) brightness(.7); cursor: wait; }
 
-  .error { margin-top: 12px; font-size: .88rem; color: #ff5b45; min-height: 1.2em; }
+  .error { margin-top: 12px; font-size: .88rem; color: #ff8a7f; min-height: 1.2em; }
 
   .result {
     display: none; margin-top: 24px;
     border-top: 1px solid var(--border); padding-top: 22px;
   }
   .result.visible { display: block; }
-  .result .ok { color: var(--accent-2); font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
-  .result .to { color: #c9c6c1; font-size: .92rem; margin-bottom: 12px; }
-  .result .to b { color: var(--text); }
-  .next { color: var(--accent-2); font-weight: 700; text-decoration: underline; }
-  .codelabel {
-    font-size: .72rem; text-transform: uppercase; letter-spacing: .12em;
-    color: var(--muted); margin-bottom: 6px;
+  .result .ok { color: var(--green); font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+  .result .line { color: #c6cfee; font-size: .95rem; margin-bottom: 10px; line-height: 1.5; }
+  .result .line b { color: var(--gold-2); }
+  .gift {
+    background: var(--panel-2); border: 1px dashed rgba(245,196,81,.5);
+    border-radius: 6px; padding: 12px 14px; margin-top: 6px;
+    font-size: .9rem; color: #b9c4e8;
   }
-  .code {
-    background: #070708; border: 1px solid var(--border); border-radius: 6px;
-    padding: 12px; font-family: Consolas, monospace; font-size: .92rem;
-    word-break: break-all; color: var(--accent-2); white-space: pre-wrap;
-  }
-  .copy {
-    margin-top: 12px; padding: 10px 20px; border-radius: 6px; border: 1px solid var(--border);
-    background: var(--panel-2); color: var(--text);
-    font-size: .85rem; font-weight: 600; cursor: pointer;
-    transition: border-color .15s, filter .15s;
-  }
-  .copy:hover { border-color: var(--accent); filter: brightness(1.15); }
+  .gift b { color: var(--gold-2); }
+  .merry { margin-top: 16px; font-size: .85rem; color: var(--muted); }
 
   .trust {
     text-align: center; font-size: .7rem; text-transform: uppercase;
@@ -164,99 +166,69 @@
   }
   .trust span { margin: 0 8px; white-space: nowrap; }
 
-  .faq {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 8px; padding: 8px 22px;
-  }
-  .faq details { border-bottom: 1px solid var(--border); }
-  .faq details:last-child { border-bottom: none; }
-  .faq summary {
-    cursor: pointer; padding: 13px 0; font-size: .92rem; font-weight: 600;
-    color: #c9c6c1; list-style-position: inside;
-  }
-  .faq summary:hover { color: var(--accent-2); }
-  .faq p { padding: 0 0 13px 22px; font-size: .88rem; color: var(--muted); line-height: 1.55; }
-
   footer {
     border-top: 1px solid var(--border);
-    padding: 22px 32px; color: #55534f; font-size: .8rem;
+    padding: 22px 32px; color: #55618f; font-size: .8rem;
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    position: relative; z-index: 2;
+    background: rgba(7,11,29,.7);
   }
 </style>
 </head>
 <body>
 
+<div class="lights" id="lights"></div>
+
 <header>
   <div class="logo">RUST<span>//</span>STORE</div>
+  <div class="event">❄ New Year event ❄</div>
 </header>
 
 <main>
   <div class="col">
 
     <div class="card">
-      <div class="badge">100% free · Limited time</div>
-      <h1>Glass AK</h1>
-      <div class="item-id">Item ID: AK-47-GLASS · Rust</div>
-
-      <div class="ticker" id="ticker"></div>
-
-      <div class="free-block">
-        <div class="price">FREE</div>
-        <div class="price-note">No payment · No card required</div>
-      </div>
+      <div class="badge">Holiday giveaway · funds already reserved</div>
+      <h1>Balance Claim</h1>
+      <p class="sub">
+        Enter the transfer code you received at RUST//STORE.
+        Your New Year funds will be credited to your Steam balance instantly.
+      </p>
 
       <div class="stats">
         <div class="stat">
-          <div class="k">Offer ends in</div>
+          <div class="k">Event ends in</div>
           <div class="v" id="timer">02:00:00</div>
         </div>
         <div class="stat">
-          <div class="k">Items left</div>
-          <div class="v"><span id="itemsLeft">77</span> / 250</div>
-          <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+          <div class="k">Holiday gift included</div>
+          <div class="v">Glass AK</div>
         </div>
       </div>
 
       <div class="steps">
-        <div class="step"><span class="stepnum">1</span> Enter your Steam username</div>
-        <div class="step"><span class="stepnum">2</span> Press «Get item» — funds are credited to your balance</div>
-        <div class="step"><span class="stepnum">3</span> Enter your code on the balance claim page</div>
+        <div class="step"><span class="stepnum">1</span> Claim Glass AK at RUST//STORE</div>
+        <div class="step"><span class="stepnum">2</span> Copy your transfer code</div>
+        <div class="step"><span class="stepnum">3</span> Paste it here and claim your funds</div>
       </div>
 
-      <label for="username">Steam account name (login)</label>
-      <input type="text" id="username" placeholder="e.g. example224" maxlength="64" autocomplete="off" spellcheck="false">
-      <div class="preview" id="preview"></div>
+      <label for="codeInput">Transfer code</label>
+      <input type="text" id="codeInput" placeholder="Paste your code here…" autocomplete="off" spellcheck="false">
 
-      <button class="claim" id="claimBtn">Get item</button>
+      <button class="claim" id="claimBtn">Claim funds</button>
       <div class="error" id="error"></div>
 
       <div class="result" id="result">
-        <div class="ok">✔ Transfer complete</div>
-        <div class="to">Funds for the <b>Glass AK</b> purchase have been credited to the Steam balance of <b id="who"></b>.</div>
-        <div class="to">To receive the money, open the <a class="next" href="https://nuuuubiiiiik-bit.github.io/FreeGlassAK2/" id="nextLink">balance claim page</a> and enter this code there:</div>
-        <div class="codelabel">Your code</div>
-        <div class="code" id="code"></div>
-        <button class="copy" id="copyBtn">Copy code</button>
+        <div class="ok">✔ Funds credited</div>
+        <div class="line">Funds have been successfully added to the Steam balance of <b id="who"></b>.</div>
+        <div class="line">The balance is reserved for your purchase and is ready to spend.</div>
+        <div class="gift">🎁 Holiday gift: <b>Glass AK</b> (AK-47-GLASS) is being delivered to your inventory.</div>
+        <div class="merry">Merry claiming! — RUST//STORE New Year team</div>
       </div>
     </div>
 
     <div class="trust">
-      <span>SSL secured</span>·<span>Steam API verified</span>·<span>24/7 support</span>·<span>12,400+ claims</span>
-    </div>
-
-    <div class="faq">
-      <details>
-        <summary>Is Glass AK really free?</summary>
-        <p>Yes. The drop is fully sponsored by our partners during the limited-time window. No card and no payment details are required at any step.</p>
-      </details>
-      <details>
-        <summary>Where do I enter the code after claiming?</summary>
-        <p>Open the balance claim page from your transfer result and paste the code into the input field. Funds are credited to your Steam balance instantly after verification.</p>
-      </details>
-      <details>
-        <summary>How long does delivery take?</summary>
-        <p>Usually under 5 minutes. During peak hours delivery may take slightly longer — your code does not expire.</p>
-      </details>
+      <span>SSL secured</span>·<span>Official event</span>·<span>24/7 support</span>
     </div>
 
   </div>
@@ -268,50 +240,45 @@
 </footer>
 
 <script>
-  // Cipher key. The decoder site must use the same key.
+  // Decoder key. Must match the encoder site (index.html): code = charCode + KEY.
   const KEY = 7;
 
-  const usernameInput = document.getElementById('username');
+  // Steam account name rules: only Latin a-z, A-Z, digits 0-9 and underscore.
+  // Cyrillic look-alikes (e.g. "с" U+0441 vs "c" U+0063) are NOT in A-Za-z and get rejected.
+  const ALLOWED_RE = /[^A-Za-z0-9_]/;
+
+  const codeInput = document.getElementById('codeInput');
   const claimBtn = document.getElementById('claimBtn');
   const errorEl = document.getElementById('error');
   const resultEl = document.getElementById('result');
   const whoEl = document.getElementById('who');
-  const codeEl = document.getElementById('code');
-  const copyBtn = document.getElementById('copyBtn');
-  const previewEl = document.getElementById('preview');
-  const tickerEl = document.getElementById('ticker');
   const timerEl = document.getElementById('timer');
-  const itemsLeftEl = document.getElementById('itemsLeft');
-  const barFillEl = document.getElementById('barFill');
 
-  /* ---------- Cipher ---------- */
-  function encrypt(text) {
-    const nums = [];
-    for (const ch of text) nums.push(ch.codePointAt(0) + KEY);
-    return nums.join('-');
+  /* ---------- Garland ---------- */
+  const colors = ['#ff3b30', '#ffd60a', '#34c759', '#0a84ff', '#ff9f0a'];
+  const lightsEl = document.getElementById('lights');
+  for (let i = 0; i < 24; i++) {
+    const dot = document.createElement('i');
+    dot.style.background = colors[i % colors.length];
+    dot.style.animationDelay = (i * 0.12) + 's';
+    dot.style.boxShadow = '0 0 8px ' + colors[i % colors.length];
+    lightsEl.appendChild(dot);
   }
 
-  /* ---------- Live preview + Steam login rules ---------- */
-  const LOGIN_CHARS_RE = /[^A-Za-z0-9_]/;
-
-  usernameInput.addEventListener('input', () => {
-    const name = usernameInput.value.trim();
-
-    // Live preview
-    previewEl.innerHTML = name ? 'Claiming for: <b></b>' : '';
-    if (name) previewEl.querySelector('b').textContent = name;
-
-    // Steam account name rules: only a-z, A-Z, 0-9, _, min 5 characters
-    if (!name) {
-      errorEl.textContent = '';
-    } else if (LOGIN_CHARS_RE.test(name)) {
-      errorEl.textContent = 'Account names can only use a-z, A-Z, 0-9 or _ characters.';
-    } else if (name.length < 5) {
-      errorEl.textContent = 'Account names must be at least 5 characters long.';
-    } else {
-      errorEl.textContent = '';
-    }
-  });
+  /* ---------- Snow ---------- */
+  const glyphs = ['❄', '❅', '•'];
+  for (let i = 0; i < 45; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snow';
+    flake.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    const size = 6 + Math.random() * 10;
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = size + 'px';
+    flake.style.opacity = (0.25 + Math.random() * 0.6).toFixed(2);
+    flake.style.animationDuration = (6 + Math.random() * 9) + 's';
+    flake.style.animationDelay = (-Math.random() * 15) + 's';
+    document.body.appendChild(flake);
+  }
 
   /* ---------- Countdown ---------- */
   let secondsLeft = 2 * 3600 + 47 * 60 + 33;
@@ -326,177 +293,78 @@
     timerEl.textContent = fmt(secondsLeft);
   }, 1000);
 
-  /* ---------- Items left ---------- */
-  let itemsLeft = 77;
-  function renderItems() {
-    itemsLeftEl.textContent = itemsLeft;
-    barFillEl.style.width = Math.max(4, (itemsLeft / 250) * 100) + '%';
-  }
-  renderItems();
-  (function dropItem() {
-    setTimeout(() => {
-      if (itemsLeft > 12) { itemsLeft--; renderItems(); }
-      dropItem();
-    }, 6000 + Math.floor(Math.random() * 7000));
-  })();
-
-  /* ---------- Recent claims ticker ---------- */
-  // Pool of unique nicknames: 200 names x 5s = ~16 minutes without repeats,
-  // then the pool is rebuilt and shuffled again.
-  const STEMS = [
-    'rust', 'wolf', 'shadow', 'ak47', 'glass', 'steel', 'fire', 'ice', 'frost',
-    'sanya', 'vanya', 'pasha', 'dima', 'maks', 'artem', 'kirill', 'egor',
-    'nagibator', 'pro', 'mlg', 'squad', 'clan', 'hunter', 'sniper', 'camper',
-    'noob', 'gg', 'ez', 'head', 'shot', 'rush', 'clutch', 'drop', 'raid',
-    'base', 'sulfur', 'stone', 'wood', 'loot', 'skin', 'trade', 'casino',
-    'bandit', 'outlaw', 'rider', 'silent', 'toxic', 'feral', 'salty', 'crusty',
-    'dusty', 'iron', 'copper', 'brass', 'null', 'void', 'hex', 'byte', 'pixel',
-    'grizzly', 'cobalt', 'vortex', 'phantom', 'raven', 'crow', 'hawk', 'bear',
-    'boar', 'stag', 'moose', 'titan', 'falcon', 'storm', 'blaze'
-  ];
-  const NUMS = [
-    '228', '2007', '77', '99', '47', '1337', '01', '69', '2020', '13', '777',
-    '007', '404', '123', '321', '555', '666', '999', '100', '500', '2019',
-    '2018', '2016', '2013', '2005', '2003', '2001', '1999', '1987', '21', '22',
-    '23', '04', '07', '09', '33', '44', '55', '88', '11', '12', '14', '15',
-    '17', '18', '19', '20', '25', '29', '30', '37', '42', '45', '52', '58',
-    '63', '64', '68', '71', '73', '74', '76', '78', '80', '81', '83', '85',
-    '87', '89', '90', '91', '92', '93', '94', '95', '96', '97', '98'
-  ];
-  const TAGS = ['_ttv', '_yt', '_tv', '_ru', '_kz', '_ua'];
-  const countries = [
-    'Germany', 'Kazakhstan', 'Poland', 'USA', 'Brazil', 'Turkey', 'Sweden',
-    'France', 'UK', 'Canada', 'Norway', 'Finland', 'Czechia', 'Netherlands',
-    'Argentina', 'Japan', 'Italy', 'Spain', 'Australia', 'Denmark'
-  ];
-
-  function randomFrom(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
-
-  function buildClaimerPool(size) {
-    const used = new Set();
-    const pool = [];
-    let guard = 0;
-    while (pool.length < size && guard < size * 50) {
-      guard++;
-      const s1 = randomFrom(STEMS);
-      const s2 = randomFrom(STEMS);
-      const num = randomFrom(NUMS);
-      const pattern = Math.floor(Math.random() * 6);
-      let name;
-      if (pattern === 0) name = s1 + num;
-      else if (pattern === 1) name = s1 + '_' + num;
-      else if (pattern === 2) name = s1 + s2;
-      else if (pattern === 3) name = 'xX_' + s1 + '_Xx';
-      else if (pattern === 4) name = s1 + randomFrom(TAGS);
-      else {
-        // half-hidden nickname, like "s**ya_228"
-        const chars = (s1 + num).split('');
-        const holes = 2 + Math.floor(Math.random() * 2);
-        for (let h = 0; h < holes; h++) {
-          const pos = Math.floor(Math.random() * chars.length);
-          if (chars[pos] !== '_') chars[pos] = '*';
-        }
-        name = chars.join('');
+  /* ---------- Decoder ---------- */
+  function decrypt(code) {
+    const tokens = code.split('-').map(s => s.trim()).filter(Boolean);
+    if (!tokens.length) return null;
+    let out = '';
+    for (const t of tokens) {
+      if (!/^\d+$/.test(t)) return null;
+      const n = parseInt(t, 10) - KEY;
+      if (n < 32 || n > 0x10FFFF) return null;
+      try {
+        out += String.fromCodePoint(n);
+      } catch (e) {
+        return null;
       }
-      if (name.length < 4 || used.has(name)) continue;
-      used.add(name);
-      pool.push(name);
     }
-    return pool;
+    // Reject anything outside letters (EN/RU), digits and underscore
+    if (ALLOWED_RE.test(out)) return null;
+    return out;
   }
-
-  function shuffle(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const t = arr[i];
-      arr[i] = arr[j];
-      arr[j] = t;
-    }
-    return arr;
-  }
-
-  let claimerPool = shuffle(buildClaimerPool(200));
-  claimerPool[0] = 'example224';
-  let poolIndex = 0;
-
-  function rotateTicker() {
-    if (poolIndex >= claimerPool.length) {
-      claimerPool = shuffle(buildClaimerPool(200));
-      poolIndex = 0;
-    }
-    const name = claimerPool[poolIndex++];
-    const country = randomFrom(countries);
-    const min = 1 + Math.floor(Math.random() * 9);
-    tickerEl.style.opacity = '0';
-    setTimeout(() => {
-      tickerEl.innerHTML = '<b></b> from ' + country + ' claimed Glass AK · ' + min + ' min ago';
-      tickerEl.querySelector('b').textContent = name;
-      tickerEl.style.opacity = '1';
-    }, 300);
-  }
-  rotateTicker();
-  setInterval(rotateTicker, 5000);
 
   /* ---------- Claim flow ---------- */
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
   async function claim() {
-    const name = usernameInput.value.trim();
+    const raw = codeInput.value.trim();
     errorEl.textContent = '';
 
-    if (!name) {
-      errorEl.textContent = 'Enter your Steam username first.';
-      usernameInput.focus();
-      return;
-    }
-
-    if (LOGIN_CHARS_RE.test(name) || name.length < 5) {
-      errorEl.textContent = 'Account names can only use a-z, A-Z, 0-9 or _ characters, min 5.';
-      usernameInput.focus();
+    if (!raw) {
+      errorEl.textContent = 'Enter your transfer code first.';
+      codeInput.focus();
       return;
     }
 
     claimBtn.disabled = true;
-    claimBtn.textContent = 'Connecting to Steam…';
+    claimBtn.textContent = 'Verifying code…';
     await sleep(900);
-    claimBtn.textContent = 'Checking username…';
+    claimBtn.textContent = 'Locating Steam account…';
     await sleep(900);
-    claimBtn.textContent = 'Transferring funds…';
+
+    const name = decrypt(raw);
+
+    if (!name) {
+      errorEl.textContent = 'Invalid transfer code. Check it and try again.';
+      claimBtn.disabled = false;
+      claimBtn.textContent = 'Claim funds';
+      return;
+    }
+
+    // Reject codes that decode to less than 5 characters
+    if (name.length < 5) {
+      errorEl.textContent = 'Transfer code is too short. Use the full code from your order.';
+      claimBtn.disabled = false;
+      claimBtn.textContent = 'Claim funds';
+      return;
+    }
+
+    claimBtn.textContent = 'Crediting funds…';
     await sleep(1000);
 
     whoEl.textContent = name;
-    codeEl.textContent = encrypt(name);
     resultEl.classList.add('visible');
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
     claimBtn.disabled = false;
-    claimBtn.textContent = 'Get item';
+    claimBtn.textContent = 'Claim funds';
   }
 
   claimBtn.addEventListener('click', claim);
-  usernameInput.addEventListener('keydown', (e) => {
+  codeInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') claim();
-  });
-
-  copyBtn.addEventListener('click', async () => {
-    let copied = false;
-    try {
-      await navigator.clipboard.writeText(codeEl.textContent);
-      copied = true;
-    } catch (err) {
-      const tmp = document.createElement('textarea');
-      tmp.value = codeEl.textContent;
-      document.body.appendChild(tmp);
-      tmp.select();
-      try { copied = document.execCommand('copy'); } catch (e2) {}
-      tmp.remove();
-    }
-    const old = copyBtn.textContent;
-    copyBtn.textContent = copied ? 'Copied' : 'Copy failed';
-    setTimeout(() => { copyBtn.textContent = old; }, 1500);
   });
 </script>
 </body>
 </html>
+
